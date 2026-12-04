@@ -1,0 +1,36 @@
+:root {
+  /* Palette validée */
+  --ink-950: #151514;
+  --ink-900: #232320;
+  --ink-850: #1d1d1b;
+  --ink-800: #2e2e2a;
+  --ink-700: #3a3a35;
+
+  --paper: #f5f2ea;
+  --paper-2: #e4ded2;
+  --white: #ffffff;
+
+  --text-dark: #f4f1ea;
+  --text-mut-dark: #c4beb2;
+  --text-light: #1a1a18;
+  --text-mut-light: #5c574e;
+
+  --accent: #f0c000;
+  --accent-hi: #ffd84d;
+  --accent-deep: #7a5e00;
+  --brand-yellow: #e9b800;
+
+  --line-dark: rgba(255, 255, 255, 0.14);
+  --line-light: #d3ccbf;
+
+  --font-display: 'Oswald Variable', 'Oswald', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --header-h: 72px;
+  --max: 1320px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --section-y: clamp(56px, 7vw, 96px);
+  --gap: clamp(16px, 2vw, 24px);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

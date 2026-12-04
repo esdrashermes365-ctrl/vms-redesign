@@ -1,0 +1,330 @@
+/* ==========================================================================
+   Composants de section
+   ========================================================================== */
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: clamp(36px, 5vw, 72px);
+  padding-block: clamp(48px, 7vw, 92px) clamp(64px, 8vw, 112px);
+}
+
+.hero__title {
+  max-width: 9ch;
+  margin: 22px 0 0;
+  font-size: clamp(54px, 7.4vw, 104px);
+  line-height: 0.92;
+}
+
+.hero__title em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.hero__text {
+  max-width: 44ch;
+  margin: 26px 0 34px;
+  color: var(--text-mut-dark);
+  font-size: clamp(15px, 1.3vw, 17px);
+  line-height: 1.75;
+}
+
+.hero__frame {
+  position: relative;
+  padding: 8px;
+  border: 1px solid var(--accent);
+}
+
+.hero__media {
+  border: 1px solid rgba(240, 192, 0, 0.22);
+}
+
+.hero__tag,
+.hero__caption {
+  position: absolute;
+  z-index: 2;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hero__tag {
+  top: 22px;
+  left: 22px;
+  color: var(--accent);
+}
+
+.hero__caption {
+  right: 20px;
+  bottom: 20px;
+  color: var(--text-mut-dark);
+}
+
+/* ---------- Categories ---------- */
+.categories {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+}
+
+.category-card {
+  display: block;
+}
+
+.category-card .media {
+  border: 1px solid var(--line-dark);
+  transition: border-color 0.3s var(--ease), transform 0.4s var(--ease);
+}
+
+.category-card:hover .media {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.category-card__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.category-card__name {
+  font-family: var(--font-display);
+  font-size: clamp(17px, 1.6vw, 20px);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.category-card__index {
+  color: var(--accent);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+/* ---------- Sélection produits ---------- */
+.selection {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--gap);
+}
+
+.selection__side {
+  display: grid;
+  grid-column: 8 / span 5;
+  align-content: start;
+  gap: var(--gap);
+}
+
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line-light);
+  background: var(--white);
+  color: var(--text-light);
+  transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.product-card:hover {
+  border-color: #b9b2a4;
+  transform: translateY(-2px);
+}
+
+.product-card--featured {
+  grid-column: 1 / span 7;
+}
+
+.product-card--wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+}
+
+.product-card--wide .product-card__media {
+  flex: 1.25;
+  min-height: 260px;
+  aspect-ratio: auto !important;
+}
+
+.product-card--wide .product-card__info {
+  flex: 1;
+  align-self: center;
+  padding: clamp(24px, 4vw, 44px);
+}
+
+.product-card__media {
+  position: relative;
+}
+
+.product-card__media img {
+  transition: transform 0.6s var(--ease);
+}
+
+.product-card:hover .product-card__media img {
+  transform: scale(1.03);
+}
+
+.product-card__info {
+  padding: 18px 20px 22px;
+}
+
+.product-card__name {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 1.8vw, 22px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.product-card__price {
+  margin: 6px 0 14px;
+  color: var(--text-mut-light);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.product-card__price s {
+  margin-left: 8px;
+  color: #9d978b;
+}
+
+.product-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--text-light);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.product-card:hover .product-card__link {
+  color: var(--accent-deep);
+  border-bottom-color: var(--accent-deep);
+}
+
+.badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 7px 10px;
+  background: var(--accent);
+  color: #141413;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- Bande identité ---------- */
+.brand-band {
+  padding-block: clamp(56px, 7vw, 88px);
+  background: var(--brand-yellow);
+  color: #141413;
+}
+
+.brand-band__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: clamp(36px, 5vw, 72px);
+}
+
+.brand-band__media {
+  border: 1px solid rgba(20, 20, 19, 0.28);
+}
+
+.brand-band .eyebrow {
+  color: rgba(20, 20, 19, 0.62);
+}
+
+.brand-band .eyebrow::before {
+  background: currentColor;
+}
+
+.brand-band__copy h2 {
+  margin: 18px 0;
+  font-size: clamp(36px, 4.6vw, 60px);
+  line-height: 0.96;
+}
+
+.brand-band__copy p {
+  max-width: 46ch;
+  margin: 0 0 28px;
+  color: #443700;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.brand-band .btn--dark:hover {
+  border-color: #141413;
+  background: rgba(20, 20, 19, 0.08);
+  color: #141413;
+}
+
+/* ---------- Accordéon ---------- */
+.accordion {
+  margin-top: 30px;
+  border-top: 1px solid var(--line-light);
+}
+
+.accordion__item {
+  border-bottom: 1px solid var(--line-light);
+}
+
+.accordion__heading {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: inherit;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.accordion__button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-light);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.accordion__button svg {
+  flex: 0 0 auto;
+  transition: transform 0.25s var(--ease);
+}
+
+.accordion__item.is-open .accordion__button svg {
+  transform: rotate(180deg);
+}
+
+.accordion__panel {
+  padding-bottom: 18px;
+  color: var(--text-mut-light);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.accordion__panel p + p {
+  margin-top: 10px;
+}
